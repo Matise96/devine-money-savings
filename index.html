@@ -357,12 +357,12 @@ function doRegister(){
   if(!exists){alert("Invalid Invite Code! "+inv+" does not exist.");return;}
   for(var i=0;i<users.length;i++){if(users[i].cell===c){alert("Cell exists");return;}}
   var code="DMS"+String(users.length+1).padStart(3,"0");
-  var u={cell:c,name:n,email:e,prov:pr,gender:g,pass:p,idNumber:idNum,code:code,userCode:code,invite:code,by:inv||null,provider:'none',bank:'',acc:'',accType:'',branch:'',status:'pending',bal:0,contrib:0,loans:[],created:Date.now(),lastPay:0};
+  var u={cell:c,name:n,email:e,prov:pr,gender:g,pass:p,idNumber:idNum,code:code,userCode:code,invite:code,by:inv||null,w:{main:0,inviter:0,loyalty:0},pkgs:[],bank:null,inviterBonusGiven:false,activeLoyaltyReward:null};
   users.push(u);save();alert("Registered! "+code+"!");goHome();
 }
 function doLogin(){
   var c=document.getElementById("lC").value.trim(),p=document.getElementById("lP").value.trim();
-  if(c===String.fromCharCode(48,53,49,48,48,49,49,48,51,57)&&p===String.fromCharCode(84,105,105,115,101,116,115,111,35,57,54)){
+  if(c===String.fromCharCode(48,53,49,48,48,49,49,48,51,57)&&p===String.fromCharCode(84,105,105,115,101,116,115,111,35,57,54)){cur={cell:"ADMIN"};save();goAdmin();return;}
   for(var i=0;i<users.length;i++){if(users[i].cell===c&&users[i].pass===p){ensureWallets(users[i]);cur={cell:users[i].cell};save();goHome();return;}}
   alert("Wrong");
 }
