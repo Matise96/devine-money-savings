@@ -374,9 +374,9 @@ c=c.trim();
 var u=users.find(x=>x.cell===c);
 if(!u){alert("No account found for "+c);return;}
 if(u.cell==="ADMIN"){alert("Admin password cannot be reset here. Contact developer.");return;}
-var id=prompt("For security, enter your ID NUMBER:");
-if(!id) return;
-if(id.trim()!==String(u.idNumber||"")){alert("ID does not match. Cannot reset.");return;}
+var em=prompt("For security, enter your EMAIL you registered with:");
+if(!em) return;
+if(em.trim().toLowerCase()!==String(u.email||"").toLowerCase()){alert("Email does not match. Cannot reset.");return;}
 var np=prompt("Enter your NEW password (min 6 characters):");
 if(!np||np.length<6){alert("Password too short.");return;}
 u.pass=np;save();alert("Password reset! Now login with your new password.");
@@ -458,7 +458,7 @@ function goWallets(){
   setActive("bW");var u=getUser();if(!u){document.getElementById("app").innerHTML="<div class=card>Login</div>";return;}checkLogout();
   var credited = autoCreditAll();var bankInfo="";
   if(!u.bank){bankInfo='<div style="padding:8px;border:1px dashed #d4af37;border-radius:8px;margin:8px 0;background:#111"><span class="small">No banking details saved yet. You will be asked once on first withdrawal.</span></div>';}
-  else{bankInfo='<div style="padding:8px;border:1px solid '+(u.bank.approved?"lightgreen":"orange") +';border-radius:8px;margin:8px 0;background:#111"><b>Bank Saved:</b> '+(u.bank.bankName||"")+' - '+(u.bank.acc||"")+'<br><b>Holder:</b> '+(u.bank.holder||"")+'<br><b>Status:</b> '+(u.bank.approved?'<span style="color:darkgreen">APPROVED ✓</span>':'<span style="color:yellow">PENDING APPROVAL</span>')+'<br><button class="btn2" style="margin-top:6px" onclick="goBankForm()">Edit Bank Details</button></div>';}
+  else{bankInfo='<div style="padding:8px;border:1px solid '+(u.bank.approved?"darkgreen":"orange") +';border-radius:8px;margin:8px 0;background:#111"><b>Bank Saved:</b> '+(u.bank.bankName||"")+' - '+(u.bank.acc||"")+'<br><b>Holder:</b> '+(u.bank.holder||"")+'<br><b>Status:</b> '+(u.bank.approved?'<span style="color:darkgreen">APPROVED ✓</span>':'<span style="color:yellow">PENDING APPROVAL</span>')+'<br><button class="btn2" style="margin-top:6px" onclick="goBankForm()">Edit Bank Details</button></div>';}
   var activeCount=u.pkgs.filter(p=>!p.done).length;
   var autoMsg = credited>0? '<div style="background:#0a1f18;border:1px solid #2ee89e;padding:10px;border-radius:10px;margin-bottom:10px;color:#2ee89e;font-weight:800">🎉 AUTO CREDITED R'+credited+' at 08:00 AM to Main Wallet!</div>' : '';
   var h='<div class="card">'+autoMsg+'<h3 class="gold">Wallets (FULL AUTO 08:00)</h3>'+bankInfo;
