@@ -353,9 +353,8 @@ function doRegister(){
   var g=document.getElementById("rG").value;
   var p=document.getElementById("rP").value.trim();
   var inv=document.getElementById("rI").value.trim().toUpperCase();
-  if(!n||!c||!e||!pr||!g||!p||!inv){alert("Fill all *");return;}
-  var exists=users.find(u=> (u.code===inv || u.userCode===inv || u.invite===inv));
-  if(!exists){alert("Invalid Invite Code! "+inv+" does not exist.");return;}
+  if(!n||!c||!e||!pr||!g||!p||(users.length>0&&!inv)){alert("Fill all *");return;}
+if(inv){var exists=users.find(u=> (u.code===inv || u.userCode===inv || u.invite===inv)); if(!exists){alert("Invalid Invite Code! "+inv+" does not exist.");return;}}
   for(var i=0;i<users.length;i++){if(users[i].cell===c){alert("Cell exists");return;}}
   var code="DMS"+String(users.length+1).padStart(3,"0");
 var u= {cell:c,name:n,email:e,prov:pr,gender:g,pass:p,idNumber:idNum,joined:new Date().toLocaleString(),dateJoined:new Date().toLocaleString(),code:code,userCode:code,invite:code,by:inv||null,w:  
