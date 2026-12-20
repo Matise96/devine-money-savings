@@ -330,7 +330,6 @@ function goBonus(){
   var inv=new URLSearchParams(location.search).get("invite")||"";
   var h='<div class="card"><h3 class="gold">Register</h3>'+
   '<input id="rN" class="input" placeholder="Full Name *">'+
-  '<input id="idNumber" class="input" type="text" placeholder="ID Number (13 digits)" maxlength="13" required>'+
   '<input id="rC" class="input" placeholder="Cellphone *">'+
   '<input id="rE" class="input" placeholder="Email *">'+
   '<select id="rPr" class="input"><option value="">Province *</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Eastern Cape</option><option>Western Cape</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option></select>'+
@@ -338,6 +337,7 @@ function goBonus(){
   '<input id="rP" class="input" type="password" placeholder="Password *">'+
   '<input id="rI" class="input" value="'+inv+'" placeholder="Invite Code *">'+
   '<button class="btn" onclick="doRegister()">REGISTER NOW</button>'+
+    <div style="text-align:center;margin-top:10px;"><a href="#" onclick="forgotPass();return false;" style="color:#FFD700;text-decoration:underline;">Forgot Password? Click here to reset</a></div>
   '<button class="btn-outline" onclick="goHome()">Back to Login</button></div>';
   document.getElementById("app").innerHTML=h;
 }
@@ -352,7 +352,7 @@ function doRegister(){
   var p=document.getElementById("rP").value.trim();
   var inv=document.getElementById("rI").value.trim().toUpperCase();
   if(!n||!idNum||!c||!e||!pr||!g||!p||!inv){alert("Fill all *");return;}
-  if(idNum.length!=13||isNaN(idNum)){alert("ID must be 13 digits");return;}
+  
   var exists=users.find(u=> (u.code===inv || u.userCode===inv || u.invite===inv));
   if(!exists){alert("Invalid Invite Code! "+inv+" does not exist.");return;}
   for(var i=0;i<users.length;i++){if(users[i].cell===c){alert("Cell exists");return;}}
@@ -366,6 +366,20 @@ function doLogin(){
   for(var i=0;i<users.length;i++){if(users[i].cell===c&&users[i].pass===p){ensureWallets(users[i]);cur={cell:users[i].cell};save();goHome();return;}}
   alert("Wrong");
 }
+function forgotPass(){
+var c=prompt("Enter your CELLPHONE number you registered with:");
+if(!c) return;
+c=c.trim();
+var u=users.find(x=>x.cell===c);
+if(!u){alert("No account found for "+c);return;}
+if(u.cell==="ADMIN"){alert("Admin password cannot be reset here. Contact developer.");return;}
+var id=prompt("For security, enter your ID NUMBER:");
+if(!id) return;
+if(id.trim()!==String(u.idNumber||"")){alert("ID does not match. Cannot reset.");return;}
+var np=prompt("Enter your NEW password (min 6 characters):");
+if(!np||np.length<6){alert("Password too short.");return;}
+u.pass=np;save();alert("Password reset! Now login with your new password.");
+}  
 function adminLogin(){
   var c=document.getElementById("aC").value.trim(),p=document.getElementById("aP").value.trim();
   if(c===atob("MDUxMDAxMTAzOQ==")&&p===atob("VGlpc2V0c28jOTY=")){cur={cell:"ADMIN"};save();goAdmin();}else{alert("Wrong");}
