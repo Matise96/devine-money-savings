@@ -300,7 +300,8 @@ function goHome(){
       + '<div class="pwdWrap"><input id="lP" class="input" type="password" placeholder="Password"><button class="eyeBtn" id="eyeLP" onclick="toggleEye(&quot;lP&quot;,&quot;eyeLP&quot;)">👁️</button></div>'
       + '<button class="btn" onclick="doLogin()" style="background:#d4af37;padding:16px;border-radius:50px;font-size:18px;margin-top:8px">LOGIN</button>'
       + '<button class="btn" onclick="goRegister()" style="background:transparent;color:#d4af37;border:2px solid #d4af37;padding:14px;border-radius:50px;font-size:18px;margin-top:12px">REGISTER</button>'
-      + '<p class="small" style="margin-top:12px">No account? <a href="#" onclick="goRegister()" style="color:#d4af37">Create account here</a></p>'
++ '<div style="text-align:center;margin-top:10px;"><a href="#" onclick="forgotPass();return false;" style="color:#FFD700;text-decoration:underline;">Forgot Password? Click here to reset</a></div>'
+        + '<p class="small" style="margin-top:12px">No account? <a href="#" onclick="goRegister()" style="color:#d4af37">Create account here</a></p>'
       + '</div>';
       document.getElementById("app").innerHTML=html;return;
     }
