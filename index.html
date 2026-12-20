@@ -338,6 +338,7 @@ function goBonus(){
   '<input id="rP" class="input" type="password" placeholder="Password *">'+
   '<input id="rI" class="input" value="'+inv+'" placeholder="Invite Code *">'+
   '<button class="btn" onclick="doRegister()">REGISTER NOW</button>'+
+   <div style="text-align:center;margin-top:10px;"><a href="#" onclick="forgotPass();return false;" style="color:#FFD700;text-decoration:underline;">Forgot Password? Click here to reset</a></div> 
   '<button class="btn-outline" onclick="goHome()">Back to Login</button></div>';
   document.getElementById("app").innerHTML=h;
 }
@@ -365,6 +366,20 @@ function doLogin(){
   if(c===String.fromCharCode(48,53,49,48,48,49,49,48,51,57)&&p===String.fromCharCode(84,105,105,115,101,116,115,111,35,57,54)){cur={cell:"ADMIN"};save();goAdmin();return;}
   for(var i=0;i<users.length;i++){if(users[i].cell===c&&users[i].pass===p){ensureWallets(users[i]);cur={cell:users[i].cell};save();goHome();return;}}
   alert("Wrong");
+}
+  function forgotPass(){
+var c=prompt("Enter your CELLPHONE number you registered with:");
+if(!c) return;
+c=c.trim();
+var u=users.find(x=>x.cell===c);
+if(!u){alert("No account found for "+c);return;}
+if(u.cell==="ADMIN"){alert("Admin password cannot be reset here. Contact developer.");return;}
+var id=prompt("For security, enter your ID NUMBER:");
+if(!id) return;
+if(id.trim()!==String(u.idNumber||"")){alert("ID does not match. Cannot reset.");return;}
+var np=prompt("Enter your NEW password (min 6 characters):");
+if(!np||np.length<6){alert("Password too short.");return;}
+u.pass=np;save();alert("Password reset! Now login with your new password.");
 }
 function adminLogin(){
   var c=document.getElementById("aC").value.trim(),p=document.getElementById("aP").value.trim();
