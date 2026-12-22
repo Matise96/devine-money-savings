@@ -337,7 +337,7 @@ function goBonus(){
   '<input id="rE" class="input" placeholder="Email *">'+
   '<select id="rPr" class="input"><option value="">Province *</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Eastern Cape</option><option>Western Cape</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option></select>'+
   '<select id="rG" class="input"><option value="">Gender *</option><option>Male</option><option>Female</option></select>'+
-  '<input id="rP" class="input" type="password" placeholder="Password *">'+
+  '<div style="position:relative">'+'<input id="rP" class="input" type="password" placeholder="Password *" style="padding-right:42px">'+'<span onclick="var i=document.getElementById(\'rP\');i.type=(i.type===\'password\'?\'text\':\'password\');this.textContent=(i.type===\'password\'?\'👁️\':\'🙈\');" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px">👁️</span>'+'</div>'+
   '<input id="rI" class="input" value="'+inv+'" placeholder="Invite Code*">'+
   '<button class="btn" onclick="doRegister()">REGISTER NOW</button>'+
   '<div style="text-align:center;margin-top:10px;"><a href="#" onclick="forgotPass();return false;" style="color:#FFD700;text-decoration:underline;">Forgot Password? Click here to reset</a></div>'+
