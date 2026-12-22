@@ -438,7 +438,7 @@ function goActivePackages(){
     var p=u.pkgs[i];
     var bought=new Date(p.boughtAt);
     var boughtStr=bought.toLocaleString();
-    var daysSinceBought=0;var currentDaily=p.daily||10;try{daysSinceBought=Math.floor((new Date()-bought)/(1000*60*60*24));if([160,250,340].indexOf(parseInt(p.price))!==-1&&daysSinceBought>=7){currentDaily=5;}}catch(e){}
+    var daysSinceBought=0;var currentDaily=10;try{currentDaily=p.daily||10;daysSinceBought=Math.floor((new Date()-bought)/(1000*60*60*24));if([160,250,340].indexOf(parseInt(p.price))!==-1&&daysSinceBought>=7){currentDaily=5;}}catch(e){}
     var statusText=p.done?"⭕ CIRCLE ENDED":"✅ ACTIVE - Auto at 08:00 AM";var statusColor=p.done?"#ff3b3b":"#2ee89e";
     var nextCreditTime = new Date(); nextCreditTime.setDate(nextCreditTime.getDate()+1); nextCreditTime.setHours(8,0,0,0);
     var displayNextCredit = p.done? "your circle has ended deposit to start another" : nextCreditTime.toLocaleString()+" (Auto to Main Wallet)";
