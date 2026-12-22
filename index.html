@@ -263,6 +263,7 @@ if(!last){
         if(p.totalEarned >= p.target){p.done=true; break;}
         var remaining = p.target - p.totalEarned;
         var toCredit = p.daily;
+        if([160,250,340].indexOf(parseInt(p.price))!==-1&&p.totalEarned>=70){toCredit=5;}
         if(toCredit > remaining) toCredit = remaining;
         p.totalEarned += toCredit;
         if(p.totalEarned >= p.target) p.done=true;
